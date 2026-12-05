@@ -4568,79 +4568,109 @@ select:focus {
 
 .affiliations-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
   margin-top: 2.5rem;
+}
+
+@media (max-width: 1024px) {
+  .affiliations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .affiliations-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .affiliation-card {
   background: var(--light);
   border-radius: var(--radius-lg);
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.5rem 1.75rem;
   text-align: center;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  transition: transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid rgba(22, 59, 105, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .affiliation-card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+}
+
+.affiliation-card-clickable {
+  cursor: pointer;
+}
+
+.affiliation-card-clickable:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(22, 59, 105, 0.14);
+  border-color: rgba(22, 59, 105, 0.28);
 }
 
 .affiliation-img-wrapper {
-  height: 120px;
+  height: 150px;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
+  position: relative;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.75rem;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
 .affiliation-logo {
-  max-width: 120px;
-  max-height: 100px;
+  max-width: 135px;
+  max-height: 120px;
   object-fit: contain;
 }
 
 .affiliation-cert {
   max-width: 100%;
-  max-height: 120px;
+  max-height: 126px;
   object-fit: contain;
-  border-radius: 4px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  border-radius: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
   transition: transform 0.3s ease;
-}
-
-.affiliation-card {
-  background: var(--light);
-  border-radius: var(--radius-lg);
-  padding: 2rem 1.5rem;
-  text-align: center;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-}
-
-.affiliation-card:hover {
-  transform: translateY(-5px);
-}
-
-.affiliation-card-clickable {
-  cursor: pointer;
-  border: 2px solid transparent;
-}
-
-.affiliation-card-clickable:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
-  border-color: rgba(22, 59, 105, 0.2);
 }
 
 .affiliation-card-clickable:hover .affiliation-cert {
   transform: scale(1.04);
 }
 
+.affiliation-dual-media {
+  gap: 0.85rem;
+}
+
+.affiliation-inline-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 59, 105, 0.14);
+  background: #ffffff;
+  padding: 2px;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.affiliation-dual-media .affiliation-cert {
+  max-width: calc(100% - 88px);
+  max-height: 124px;
+}
+
 .cert-img-wrapper {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
@@ -4648,14 +4678,17 @@ select:focus {
 
 .cert-zoom-badge {
   position: absolute;
-  bottom: -10px;
+  bottom: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   background: var(--primary, #163B69);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 20px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -4665,11 +4698,51 @@ select:focus {
 
 .affiliation-card-clickable:hover .cert-zoom-badge {
   background: var(--terracotta, #E07A5F);
-  transform: scale(1.05);
+  transform: translateX(-50%) scale(1.05);
+}
+
+.affiliation-meta-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--primary, #163B69);
+  background: rgba(22, 59, 105, 0.08);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 0.55rem;
+}
+
+.affiliation-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.45rem;
+  color: var(--dark);
+}
+
+.affiliation-card p {
+  font-size: 0.92rem;
+  color: var(--gray);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.affiliation-cert-meta {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary, #163B69);
 }
 
 .cert-card-btn-wrap {
-  margin-top: 0.85rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
 }
 
 .btn-cert-preview {
@@ -4685,16 +4758,24 @@ select:focus {
   text-decoration: underline;
 }
 
-.affiliation-card h3 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
-  color: var(--dark);
+.btn-cert-pdf {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--primary, #163B69);
+  padding: 4px 11px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.affiliation-card p {
-  font-size: 0.95rem;
-  color: var(--gray);
-  margin: 0;
+.btn-cert-pdf:hover {
+  background: var(--terracotta, #E07A5F);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -4865,7 +4946,11 @@ select:focus {
 
 #modalCaption {
   margin-top: 1rem;
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
   width: 90%;
   max-width: 800px;
   text-align: center;
@@ -4874,6 +4959,28 @@ select:focus {
   font-weight: 500;
   text-shadow: 0 1px 4px rgba(0,0,0,0.5);
   line-height: 1.4;
+}
+
+.modal-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--terracotta, #E07A5F);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-pdf-btn:hover {
+  background: #c8644a;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================

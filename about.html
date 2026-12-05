@@ -128,30 +128,47 @@
       </div>
     </section>
 
-    <!-- AFFILIATIONS & MEMBERSHIPS -->
+    <!-- AFFILIATIONS, MEMBERSHIPS & CERTIFICATES -->
     <section class="section-padding affiliations-section">
       <div class="container text-center">
         <div class="section-header text-center">
-          <h2>Our Affiliations & Memberships</h2>
-          <p>Proudly associated with leading travel and tourism organizations</p>
+          <h2>Our Affiliations &amp; Certifications</h2>
+          <p>Proudly recognised by leading travel associations and authorised ticketing partners</p>
         </div>
-        
+
         <div class="affiliations-grid">
+          <!-- 1. IAAI -->
           <div class="affiliation-card">
             <div class="affiliation-img-wrapper">
               <img src="images/iaai-logo.jpg" alt="IAAI - The IATA Agents Association of India" class="affiliation-logo">
             </div>
+            <span class="affiliation-meta-badge">Association Member</span>
             <h3>IAAI</h3>
-            <p>IATA Agents Association of India</p>
+            <p>The IATA Agents Association of India</p>
           </div>
-          <div class="affiliation-card">
-            <div class="affiliation-img-wrapper">
-              <img src="images/uten-logo.jpg" alt="UTEN Mumbai — Empowering Travel Fraternity" class="affiliation-logo" style="border-radius: 8px;">
+
+          <!-- 2. GTTAA (Logo + PDF Certificate) -->
+          <div class="affiliation-card affiliation-card-clickable" onclick="openModal('images/certificates/gttaa-certificate.png', 'GTTAA Certificate of Membership — Active Member (GTTAA /26-27/641)', 'assets/certificates/gttaa-certificate.pdf')" title="Click to view full GTTAA certificate">
+            <div class="affiliation-img-wrapper cert-img-wrapper affiliation-dual-media">
+              <img src="images/gttaa-logo.jpg" alt="GTTAA Logo" class="affiliation-inline-logo">
+              <img src="images/certificates/gttaa-certificate.png" alt="GTTAA Certificate of Membership - Shreya Travels" class="affiliation-cert">
+              <span class="cert-zoom-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                Click to Enlarge
+              </span>
             </div>
-            <h3>UTEN Mumbai</h3>
-            <p>United Travel Agents Network</p>
+            <span class="affiliation-meta-badge">Active Member</span>
+            <h3>GTTAA</h3>
+            <p>Global Tourism Travel Agents Association of India</p>
+            <span class="affiliation-cert-meta">No: GTTAA /26-27/641 &bull; Valid till 30/11/2027</span>
+            <div class="cert-card-btn-wrap">
+              <span class="btn-cert-preview">View Certificate &rarr;</span>
+              <a href="assets/certificates/gttaa-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf" onclick="event.stopPropagation()">PDF &#8599;</a>
+            </div>
           </div>
-          <div class="affiliation-card affiliation-card-clickable" onclick="openModal('images/setta-certificate.png', 'SETTA Certificate of Membership — Allied Member (Shreya Travels)')" title="Click to view full certificate">
+
+          <!-- 3. SETTA -->
+          <div class="affiliation-card affiliation-card-clickable" onclick="openModal('images/setta-certificate.png', 'SETTA Certificate of Membership — Allied Member (Shreya Travels)')" title="Click to view full SETTA certificate">
             <div class="affiliation-img-wrapper cert-img-wrapper">
               <img src="images/setta-certificate.png" alt="SETTA Certificate of Membership - Allied Member" class="affiliation-cert">
               <span class="cert-zoom-badge">
@@ -159,10 +176,68 @@
                 Click to Enlarge
               </span>
             </div>
+            <span class="affiliation-meta-badge">Allied Member</span>
             <h3>SETTA</h3>
-            <p>Sustainable and Ethical Travel Tourism Association<br><strong style="color: var(--primary);">Allied Member</strong></p>
+            <p>Sustainable and Ethical Travel Tourism Association</p>
+            <span class="affiliation-cert-meta">ID: ALD-109 &bull; Valid till 31 Mar 2027</span>
             <div class="cert-card-btn-wrap">
-              <span class="btn-cert-preview">View Full Certificate &rarr;</span>
+              <span class="btn-cert-preview">View Certificate &rarr;</span>
+            </div>
+          </div>
+
+          <!-- 4. UTEN (Certificate replacing old logo) -->
+          <div class="affiliation-card affiliation-card-clickable" onclick="openModal('images/certificates/uten-certificate.jpg', 'UTEN Certificate of Subscription — B2C Subscriber (Avinash Lonare, Shreya Travels)')" title="Click to view full UTEN certificate">
+            <div class="affiliation-img-wrapper cert-img-wrapper">
+              <img src="images/certificates/uten-certificate.jpg" alt="UTEN Certificate of Subscription - Shreya Travels" class="affiliation-cert">
+              <span class="cert-zoom-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                Click to Enlarge
+              </span>
+            </div>
+            <span class="affiliation-meta-badge">B2C Subscriber</span>
+            <h3>UTEN</h3>
+            <p>Empowering Travel Fraternity</p>
+            <span class="affiliation-cert-meta">Certificate of Subscription &bull; Shreya Travels</span>
+            <div class="cert-card-btn-wrap">
+              <span class="btn-cert-preview">View Certificate &rarr;</span>
+            </div>
+          </div>
+
+          <!-- 5. RLTC / IRCTC Authorised Rail E-Ticketing Centre (PDF Certificate) -->
+          <div class="affiliation-card affiliation-card-clickable" onclick="openModal('images/certificates/rltc-irctc-certificate.png', 'Authorised Rail E-Ticketing Centre — RLTC Travel Pvt. Ltd. (IRCTC Cert No. 7685)', 'assets/certificates/rltc-irctc-certificate.pdf')" title="Click to view full IRCTC / RLTC certificate">
+            <div class="affiliation-img-wrapper cert-img-wrapper">
+              <img src="images/certificates/rltc-irctc-certificate.png" alt="IRCTC / RLTC Authorised Rail E-Ticketing Centre Certificate" class="affiliation-cert">
+              <span class="cert-zoom-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                Click to Enlarge
+              </span>
+            </div>
+            <span class="affiliation-meta-badge">Authorised Rail Partner</span>
+            <h3>IRCTC / RLTC</h3>
+            <p>Authorised Rail E-Ticketing Centre (RLTC Travel Pvt. Ltd.)</p>
+            <span class="affiliation-cert-meta">Cert No: 7685 &bull; RSP ID: WRLTCPL06692</span>
+            <div class="cert-card-btn-wrap">
+              <span class="btn-cert-preview">View Certificate &rarr;</span>
+              <a href="assets/certificates/rltc-irctc-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf" onclick="event.stopPropagation()">PDF &#8599;</a>
+            </div>
+          </div>
+
+          <!-- 6. SeatSeller / redBus Certified Retail Agent (PDF Certificate) -->
+          <div class="affiliation-card affiliation-card-clickable" onclick="openModal('images/certificates/seatseller-certificate.png', 'Certified SeatSeller Retail Agent (redBus) — Shreya Travels, Pune', 'assets/certificates/seatseller-certificate.pdf')" title="Click to view full SeatSeller certificate">
+            <div class="affiliation-img-wrapper cert-img-wrapper">
+              <img src="images/certificates/seatseller-certificate.png" alt="Certified SeatSeller Retail Agent (redBus) - Shreya Travels" class="affiliation-cert">
+              <span class="cert-zoom-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+                Click to Enlarge
+              </span>
+            </div>
+            <span class="affiliation-meta-badge">Certified Retail Agent</span>
+            <h3>redBus SeatSeller</h3>
+            <p>Official Registered &amp; Active Bus Ticket Booking Partner</p>
+            <span class="affiliation-cert-meta">Shreya Travels &bull; Pune</span>
+            <div class="cert-card-btn-wrap">
+              <span class="btn-cert-preview">View Certificate &rarr;</span>
+              <a href="assets/certificates/seatseller-certificate.pdf" target="_blank" rel="noopener noreferrer" class="btn-cert-pdf" onclick="event.stopPropagation()">PDF &#8599;</a>
             </div>
           </div>
         </div>

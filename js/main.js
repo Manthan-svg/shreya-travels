@@ -682,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // 17. IMAGE MODAL
 // ==========================================
-function openModal(src, caption) {
+function openModal(src, caption, pdfUrl) {
   const modal = document.getElementById('imageModal');
   const modalImg = document.getElementById('modalImg');
   const captionText = document.getElementById('modalCaption');
@@ -690,7 +690,23 @@ function openModal(src, caption) {
     modal.classList.add('active');
     modal.style.display = 'flex';
     modalImg.src = src;
-    if (captionText) captionText.innerHTML = caption || '';
+    if (captionText) {
+      captionText.innerHTML = '';
+      if (caption) {
+        const span = document.createElement('span');
+        span.textContent = caption;
+        captionText.appendChild(span);
+      }
+      if (pdfUrl) {
+        const pdfLink = document.createElement('a');
+        pdfLink.href = pdfUrl;
+        pdfLink.target = '_blank';
+        pdfLink.rel = 'noopener noreferrer';
+        pdfLink.className = 'modal-pdf-btn';
+        pdfLink.textContent = 'Open Original PDF ↗';
+        captionText.appendChild(pdfLink);
+      }
+    }
     document.body.style.overflow = 'hidden';
   }
 }
